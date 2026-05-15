@@ -8,14 +8,14 @@ spring:
             - id: auth-service-api
               uri: http://auth-ms:5002
               predicates:
-                - Path=/auth/api/v1/**
+                - Path=/auth/api/**
               filters:
-                - RewritePath=/auth/api/v1/(?<path>.*), /api/v1/$\{path}
+                - RewritePath=/auth/api/(?<path>.*), /api/$\{path}
 
             - id: profile-service-api
               uri: http://profile-ms:5003
               predicates:
-                - Path=/profile/api/v1/**
+                - Path=/profile/api/**
               filters:
-                - RewritePath=/profile/api/v1/(?<path>.*), /api/v1/$\{path}
+                - RewritePath=/profile/api/(?<path>.*), /api/$\{path}
                 - JwtValidation
